@@ -1,0 +1,381 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\edition}{Network v0.1}
+\input{layout}
+\hypersetup{pdftitle={Near-logarithmic coding advantage with binary messages}}
+\newcommand{\rc}{R_{\rm code}}
+\newcommand{\rf}{R_{\rm flow}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\FF}{\mathbb F}
+\begin{document}
+\pdfbookmark[1]{Theorem and model}{theorem}
+\heading{Near-logarithmic coding advantage\\with binary messages}
+\subheading{Multiple unicast in undirected networks}
+
+How much more information can a network carry if its vertices combine messages? We construct networks where coding serves every session at rate one, while routing must carry each message over an expensive path. The lower bound comes within a power of a double logarithm of the general logarithmic upper bound [2].
+
+\step{Model.} Each session carries its own independent message to a designated sink. Each undirected edge carries at most one bit per slot across both directions. Write $\rc$ for the supremal common rate achieved by causal binary linear coding and $\rf$ for the maximum common fractional multicommodity flow rate. A fixed schedule specifies the direction and use of each edge in each slot, independently of the data. A transmitted bit is a linear function of local inputs and bits received in earlier slots. Local storage is free. Decoding must be exact for every input. A batch of $B$ bits per session in $T$ slots has common rate $B/T$.
+
+\step{Theorem 1.} Fix $0<\eps<1/2$ and $0<\beta<1$. There is an infinite family of connected, simple, bipartite undirected networks on $n$ vertices with maximum degree three, girth at least $n^\beta$ and pairwise distinct source and sink leaves, such that
+\[
+\boxed{\qquad \rc=1,\qquad
+ \frac{\rc}{\rf}=\Omega_{\eps,\beta}\!\left(
+ \frac{\log n}{(\log\log n)^{1/2+\eps}}\right).\qquad}
+\]
+This estimate uses the uniform finite Fourier upper bound of OpenAI [4]. A second construction, independent of [4], gives $\Omega_\beta(\log n/\log\log n)$ under the same graph restrictions. A full $\Omega(\log n)$ separation remains open here.
+
+\step{Strategy.} Delete one block of edges from a high-girth graph and ask the network to deliver their values. A polynomial extension makes the messages recoverable from the other blocks. Most of the computation is local. We expand the local operations into circuits, then randomly assign incidences to their ports. The main estimate shows that no demand need have a short route through these circuits.
+
+\step{Context.} Braverman and He [1] use local codes and deleted edges. Zhang, Li and Li [2] give a polylogarithmic gap with the graph restrictions above. We use their subdivision idea. Li, Li and Liu [6] give another counterexample. Theorem 2 on page 9 excludes a full logarithm at fixed communication depth under a total edge budget. Our proposed contribution is the quantitative bound. This AI-generated research draft invites specialist review and makes no priority claim.
+
+\page{1. The graph and the missing rectangle}
+For odd $k\ge3$ let $s$ be the least power of two at least $k^3$. Work over $K=\FF_q$ with $q=s^2$. Put
+\[
+ d=k-1,\qquad D=d(s-1),\qquad a=q/4,\qquad R=a^2q^d.
+\]
+We have $D<a$ for large $k$ and $kD\log q=o(q)$, since $s=\Theta(k^3)$. All logarithms in the estimates are natural.
+
+\step{Incidences.} Use the Lazebnik--Ustimenko graph $D(k,q)$ in [3, Eqs.~(2.1)--(2.2) and Proposition 2.1]. Its points $(x,y)$ and lines $(m,b)$ have $x,m\in K$ and $y,b\in K^d$. Its girth is at least $k+5$. Use the first $d$ equations in coordinate order $11,12,21,22,22',23,32,33,33',34,43,\ldots$,
+\[
+\begin{aligned}
+ b_{11}-y_{11}&=mx,\\
+ b_{12}-y_{12}&=b_{11}x,& b_{21}-y_{21}&=m y_{11},\\
+ b_{ii}-y_{ii}&=m y_{i-1,i},& b'_{ii}-y'_{ii}&=b_{i,i-1}x,\\
+ b_{i,i+1}-y_{i,i+1}&=b_{ii}x,& b_{i+1,i}-y_{i+1,i}&=m y'_{ii}.
+\end{aligned}
+\]
+The last two rows use $i\ge2$. For fixed $x,m$ this is a triangular bijection between $y$ and $b$, giving $q^d$ edges. Number coordinates consecutively and write
+\[
+ b_t=y_t+P_t(x,m,y_{<t}),\qquad y_t=b_t+Q_t(x,m,b_{<t}).
+\]
+At fixed $x,y$, each $P_t$ is affine in $m$ by induction. Each step uses $m$ times a fixed point coordinate or $x$ times an earlier line coordinate. Similarly each $Q_t$ is affine in $x$ at fixed $m,b$.
+
+\step{The demands.} Choose three pairwise disjoint sets $A_0,A_1,A_2$ of $a$ point labels $x$ and three disjoint sets $B_0,B_1,B_2$ of $a$ line labels $m$. Call each retained vertex a star. There are $6a q^d$ stars with $3a$ incidences each. At a point these are indexed by the distinct labels $M=m^s$, and at a line by the distinct labels $x$. Each block contains $R$ edges. Delete $A_0\times B_0$ and create one session per deleted edge, from its point to its line. Eight ordinary blocks remain.
+\art
+
+\page{2. One assignment in two coordinate systems}
+Write $M=m^s$. Frobenius permutes $K$. Consider the following functions on the original edges,
+\[
+ f=\sum_{h,\ell} c_{h,\ell}(x,M)
+       \prod_{t=1}^d b_t^{s h_t}y_t^{\ell_t},
+ \qquad 0\le h_t,\ell_t<s,
+\]
+where each coefficient has degree less than $a$ separately in $x$ and $M$.
+
+\step{The mixed basis.} Fix $x,m$. The products form a basis of all functions on the $q^d$ edges in that fibre. Substitute for $b$ and compare exponents from coordinate $d$ down to 1. The leading terms are exactly the distinct monomials $y^{sh+\ell}$, with coefficient one. Every other term decreases the first exponent where it differs. Reduction using $y_t^q=y_t$ cannot increase an exponent. The reduced monomials form a basis by interpolation in each variable.
+
+Thus arbitrary symbols on the deleted rectangle determine a unique global $f$. First solve for the coefficient vector at each pair in the rectangle, then interpolate on $A_0\times B_0^s$, where $B_0^s=\{m^s:m\in B_0\}$. This defines the intended values. No vertex needs the global data.
+
+\step{Degree lemma.} At a fixed $x$ index edge values by the points $y$, giving a column $F(M)=T(M)c(x,M)$. At a fixed $m$ index them by the lines $b$, giving $F(x)=T(x)c(x,M)$ with a different matrix. In each case both $T$ and its pointwise inverse $V$ have polynomial representatives of entrywise degree at most $D$ in the varying label.
+
+Indeed, $b_t^s=y_t^s+P_t^s$ is affine in $M$ at a point, and $y_t=b_t+Q_t$ is affine in $x$ at a line. Each coordinate costs at most $s-1$ degrees. At a line the $b_t$ are fixed, so the same leading-term argument with $y_t=b_t+Q_t$ gives the basis in $b$.
+
+To invert at fixed $x$, interpolate in $y$ using a matrix independent of $M$. Convert each reduced monomial to the mixed basis, processing coordinates in descending order. Before step $t$, reduce the current exponent using $y_t^q=y_t$ to $e<q$, write $e=sh+\ell$ and replace
+\[
+ y_t^e = y_t^\ell(b_t^s-P_t^s)^h.
+\]
+The new dependence on $M$ costs at most $s-1$ degrees. Each term introduced by $P_t^s$ involves only earlier point variables. Treat mixed factors already extracted as formal basis factors, even if their evaluations depend on earlier coordinates. This gives a pointwise expansion, with total coefficient degree at most $d(s-1)$.
+
+At fixed $m$ interpolate in $b$ and reduce using $b_t^q=b_t$. Replace $b_t^{sh+\ell}$ by $b_t^{sh}(y_t-Q_t)^\ell$. Each step costs at most $s-1$ degrees in $x$. Uniqueness of the basis expansion identifies both inverses. In particular each coordinate of $F$ has degree less than $a+D$.
+
+\page{3. A short report and a causal schedule}
+\step{Distributed interpolation.} Suppose $F(z)=T(z)c(z)$ as on page 3, with $z=M$ or $x$. Each participant knows its own coordinate of $F$ on the same public grid of size $a$. A hub can help every participant recover its entire coordinate using just $D$ symbols each way per participant.
+
+Let $R_0$ be the coordinatewise interpolant of degree less than $a$ of the grid data. Split it into $L_0+H$, where $L_0$ contains degrees $0,\ldots,a-D-1$ and $H$ the remaining $D$ coefficients. Each participant can compute its own split. Only the coefficients of $H$ are reported. The hub knows the grid and the coordinate transformations before receiving any messages.
+
+Since $\deg V\le D$, the vector $V L_0$ has degree less than $a$. The hub interpolates the vector $c_H$ of degree less than $a$ whose grid values are $V(z)H(z)$. By agreement on the grid $c=V L_0+c_H$. Using $TV=I$ pointwise gives
+\[
+                  F=L_0+T c_H.
+\]
+The hub could return each coordinate of $T c_H$ at $D$ further locations. Each participant would add its own $L_0$ there and interpolate from $a+D$ samples.
+
+More usefully, let $P_z$ be the monic grid polynomial. The hub knows the polynomial $F-R_0=T c_H-H$ because the pointwise equality involves representatives of degree below $a+D<q$. This difference vanishes on the grid, so the hub can return the $D$ coefficients of $(F-R_0)/P_z$ in any specified affine coordinates.
+
+\step{The schedule.} Create one hub for each $x\in A_0$ and each $m\in B_1\cup B_2$. Each hub serves $q^d$ stars. Provide each participant with $D$ private report paths and $D$ private return paths, all with fresh internal vertices.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Points over $A_0$ extend their source symbols with their hubs in the variable $M$ and send the required values to lines over $B_1\cup B_2$.
+\item These lines extend their $A_0$ samples with their hubs in the variable $x$ and send values to points over $A_1\cup A_2$.
+\item Each such point interpolates from a prescribed $a+D$ of its $2a$ samples and sends the appropriate values to lines over $B_0$.
+\item These lines likewise interpolate from $a+D$ samples. The deleted values are precisely the independent source symbols.
+\end{enumerate}
+Each ordinary edge carries a symbol in a fixed direction. Late stars may ignore surplus samples. The two exchanges and three ordinary sends give seven stages when each private path is contracted to one edge. The early hubs join their participant groups, all early point groups meet all early line groups, and each late star has early neighbours. Thus the network is connected.
+
+\page{4. Realising interpolation on fixed circuits}
+Put $m_*=q-1$ and $U=K^\times$. Theorem 1.1 of [4] supplies circuits of
+$O_\eps(q(\log q)^{1/2+\eps})$ two-input linear gates for both cyclic transforms of order $m_*$. The field contains a primitive root of that order, and $m_*=1$ in $K$. Apply [4] to a single cyclic group, so the implicit constant is independent of the field. Ordering $U$ by powers of a generator identifies the forward transform with polynomial evaluation in degrees below $m_*$.
+
+\step{Placement.} Each star has a fixed set $S$ of $3a$ active labels $z$, in its own interpolation variable. Independently at every star choose
+\[
+ w=\alpha(z-\eta),\qquad
+ \eta\ \text{uniform in }K\setminus S,\quad
+ \alpha\ \text{uniform in }U
+\]
+with the choices independent. All active incidences land at nonzero positions. Their physical input or output ports have these indices. Put $\widetilde F(w)=F(\eta+w/\alpha)$ for the scalar polynomial at this star.
+
+\step{One inverse transform.} Denote the transformed grid by $T_*$, of size $t=a$ at an early star and $t=a+D$ at a late star. Write $R_*$ for the degree-below-$t$ interpolant. Define
+\[
+ P(w)=\prod_{u\in T_*}(w-u),\qquad W(w)=\prod_{u\in U\setminus T_*}(w-u).
+\]
+Then $PW=w^{m_*}-1$. Multiply the grid samples by $W$ and fill all other slots with zeros. The inverse transform gives the coefficients of $G=WR_*$ since $\deg G<m_*$. All masks are public.
+
+At an early star send the $D$ coefficients of $G$ starting at degree $m_*-D$. The highest $D$ coefficients of $PG=(w^{m_*}-1)R_*$ recover the top $D$ coefficients of $R_*$ using only these entries. The hub converts them to those of $R_0(z)=R_*(\alpha(z-\eta))$. Lower terms cannot affect these coefficients. It performs the common-coordinate calculation on page 4 and returns the coefficients of
+\[
+ Q=(\widetilde F-R_*)/P=\alpha^{-a}[(F-R_0)/P_z](\eta+w/\alpha).
+\]
+At a late star $Q=0$ since the grid suffices to recover the polynomial.
+
+\step{One forward transform.} For a requested output $u\in U\setminus T_*$, formal differentiation gives $P(u)uW'(u)=m_*=1$ and $G'(u)=W'(u)R_*(u)$. Thus
+\[
+ \boxed{\ \widetilde F(u)=P(u)\big[uG'(u)+Q(u)\big].\ }
+\]
+Use coefficient $jG_j+Q_j$ in slot $j$, padding $Q$ with zeros, and scale each output by its prescribed factor. The formula holds in characteristic two.
+
+\page{5. Wiring and short paths}
+\step{Fixed topology.} Before the draw, fix the label roles, both banks of $m_*$ ports, both transforms, masks, coefficient wiring and hub sockets. Keep idle slots and mask surplus samples to zero. Report and correction indices are fixed. Only scalar constants and external attachments vary. Measure internal distances in this fixed local graph.
+
+Binary copy trees need one branch per gate input or readout, hence linear size in the gates and slots. Use private ports, subdivide parallel wires and join separate local pieces by an idle binary tree at fresh subdivisions. Let $\Delta\ge3$ bound the degree including external incidences with deleted edges restored, excluding hub paths.
+
+Attach a private leaf to each session socket. Give every report and return path length $L=\lfloor c k\log q\rfloor$, where $c>0$ is a small absolute constant. These paths cost $6a q^d DL=o(R)$ edges. With each field-level edge priced at one, the total including the circuit wiring is
+\[
+ E=O_\eps\big(R(\log q)^{1/2+\eps}\big).
+\]
+Indeed there are $6a q^d$ stars and $q=4a$. The hubs may still have high degree.
+
+\step{A prescribed exit.} Set $C=4(\Delta+1)$. Fix distinct incidences $z_1,z_2$ at one star. Conditional on the first port index $w_1$, the shift $\eta$ stays uniform over $q/4$ possibilities. Each allows exactly one multiplier. The second index
+\[
+                  w_2=w_1(z_2-\eta)/(z_1-\eta)
+\]
+is injective in $\eta$. A radius-$j$ ball contains at most $(\Delta+1)^{j+1}$ vertices. In the fixed local graph the chance of internal distance at most $j$ is therefore at most $C^{j+1}/q$. In every draw the exits have distinct sockets. Taking expectations bounds the sum of these probabilities over all exits by $C^{j+1}$, even for a fixed entrance.
+
+\step{Events to avoid.} For each oriented simple cycle of length $t\le L+1$ in the retained incidence graph with deleted edges restored, take each possible anchor vertex in turn. The bad event is that the internal distances between consecutive sockets sum to at most $L$ over all non-anchor stars.
+
+A simple path of length below $L$ joining a demand's leaves cannot traverse a hub path. Project its inter-star edges and append the deleted edge between the terminal sockets. This is a nonempty closed trail since the inter-star edges are unique. Stop at the first repeated vertex. The intervening cycle is simple. Use the repeated vertex as anchor. If the cycle uses the deleted edge, the final transition ends at its actual sink socket. Otherwise the cycle closes earlier. In either case the physical path pays every non-anchor transition. This witnesses a bad event of length at most $L+1$.
+
+\page{6. Simultaneous avoidance of short routes}
+Fix a star $v$. Let $S_v$ be the sum of probabilities of all events whose cycle contains $v$, including events anchored there. Rotate each cycle to start at $v$, retaining the anchor index. Ignore the transition at $v$ as well. At most one other transition is now unconstrained.
+
+Take $h=\lfloor k/3\rfloor$. Choose the first oriented edge out of $v$ in at most $q$ ways. For each $k+5\le t\le L+1$ and each anchor index, assign nonnegative integer bounds $j_i$ totalling at most $L$ to the constrained transitions. This union bound uses at most $\binom{L+t-1}{t-1}\le4^L$ choices. Write the cycle as $v_0=v,v_1,\ldots,v_t=v$.
+
+\step{Closing the cycle.} For any simple prefix through $v_{t-h}$, the final $h$ edges returning to $v$ are unique if they exist. Two distinct simple paths of length $h$ with the same endpoints would give a cycle of length at most $2h<k+5$. The transitions at indices $t-h,\ldots,t-1$ therefore have prescribed entrances and exits. Each constrained one costs a factor at most $C^{j_i+1}/q$.
+
+\step{Counting prefixes.} At indices $1,\ldots,t-h-1$, sum over successive exits using $C^{j_i+1}$. This can be done backwards from the end of the prefix, dropping restrictions on exits for an upper bound. First factor the probabilities for a fixed simple cycle, whose stars are distinct. Only then enlarge the sums of these nonnegative products. No factorisation for a walk with repeated stars is used. The possible extra unconstrained index loses at most a factor $q$ in either part. In the prefix there are at most $q$ exits, while in the closing segment we use probability one.
+
+The constrained factors contribute at most $C^{L+t-1}\le C^{2L}$ in the numerator, with at least $h-1$ powers of $q$ saved after paying for the free transition. Thus the bound per starting edge and budget is $C^{2L}q^{1-h}$. Including the starting edge, lengths, budgets and anchor indices gives
+\[
+ S_v\le (L+1)^2(4C^2)^L q^{2-h}.
+\]
+With $c=1/(32\log(4C^2))$ and $h\ge k/4$ eventually, $\sup_v S_v=o(1/L)$.
+
+\step{Local lemma.} Assign each positive-probability event $A$ weight $x_A=2\Pr(A)$. Join events sharing a star of their cycles. This is a dependency graph by independent placement. The sum of neighbouring weights is at most $2(L+1)\sup_v S_v<1/2$ eventually. Hence $x_A\prod_{B\sim A}(1-x_B)\ge\Pr(A)$. The asymmetric Lov\'asz local lemma gives a placement with all distances at least $L$.
+
+Given the circuits, resampling the non-anchor stars of a violated event [5] takes at most $\sum_A x_A/(1-x_A)$ expected resamplings, linear in the star count as an upper bound. To detect a violation start at the anchor's outgoing socket. Enumerate walks of length at most $2L+1$ starting with an inter-star edge, with virtual edges present and hubs removed. Test for a simple projected cycle returning to its starting star within the budget. This is polynomial since the degree is bounded and $L=O(\log R)$.
+
+\page{7. Routing prices and binary expansion}
+\step{Field-level accounting.} At common fractional flow rate $\rho$, the $R$ sessions pay at least $\rho R L$ in edge uses, so $\rho R L\le E$. For the code, each transmission uses a dedicated wire at most once per batch. The local calculation and inter-star schedule form an acyclic dependency graph. Give successive transmissions fixed time offsets in a topological schedule, buffering earlier arrivals. Starting a batch every slot yields common rate tending to one after the initial delay. Thus
+\[
+   \frac{\rc}{\rf}\ \ge\ \frac{R L}{E}
+   =\Omega_\eps\!\left(\frac{k\log q}{(\log q)^{1/2+\eps}}\right)
+\]
+in field symbols. The placement argument precedes conversion to bits.
+
+\step{Binary realisation.} Choose a binary basis of $K$. Put $b_*=\log_2 q$. Replace each field session by $b_*$ independent bit sessions, and each old edge by $b_*$ separate bit wires. Give every bit session its own source and sink leaves. A field-linear operation, including an entire hub computation, is binary linear. Locally implement each output bit by two-input XOR gates and binary copy trees. Give each old vertex its own connected local graph. Use separate port vertices and, if needed, an idle binary tree joined at spare local subdivisions. Keep the terminals as leaves. Each bit wire crosses between its two local graphs on a single private link. This gives a connected simple graph of maximum degree three. The same pipeline works and a leaf edge caps the rate at one.
+
+Price each crossing link at one and each local edge at zero. No local tree meets two old vertices. Map the local graph back to its vertex and each new bit terminal to the corresponding old terminal. Even a path switching bit indices projects to an old walk of the same price, at least $L$. Thus $\rho b_* R L\le b_* E$. The new vertex and edge counts $V',E'$ are polynomial in $R$, even with dense hub circuits. There are $O(b_* E)$ ports in total and quadratic size suffices.
+
+\step{Girth and size.} Replace every edge by a path of even length
+\[
+ J=2\left\lceil(V'+E')^{\beta/(1-\beta)}\right\rceil .
+\]
+Spread each price equally over its path. Pipeline rate and the price bound persist. The graph is bipartite and every cycle has length at least $3J$. Since $n=V'+(J-1)E'\le J(V'+E')$, we have $n^\beta\le J$. Also $n\ge2R$ and $n$ is polynomial in $R$ for fixed $\beta$. Hence $\log n=\Theta_\beta(k\log q)$ and $\log\log n=\Theta_\beta(\log q)$. This proves Theorem 1.\boxend
+
+\step{Without the transform bound.} Keep whole stars, use direct interpolation and give each helper path length $k$. A route avoiding hubs has length at least $k+4$ by girth. A route using a hub costs at least $k$. With terminal edges the count is $10R+6a q^d Dk=O(R)$. The binary conversion and even subdivision above now give $\Omega_\beta(\log n/\log\log n)$ without [4].
+
+\page{8. A barrier for bounded-depth protocols}
+The lower bound raises a converse question. Could a constant number of communication stages attain a full logarithmic gap? We give a negative answer for fixed schedules. This section is independent of the preceding construction and of [4].
+
+\step{Model.} In this section $m$ counts distinct endpoints, including sources and sinks. An undirected edge $e$ has capacity $c_e$ shared by both directions. Session $j$ carries an independent message of $B r_j$ symbols from $s_j$ to $t_j$ over a common finite alphabet. In a batch of $h\ge1$ stages each edge carries at most $Bc_e$ symbols in total. The schedule fixes the senders, recipients and lengths. A transmission may use arbitrary functions of local data and information from earlier stages. Storage is allowed. Decoding is exact for every input. Assume a finite network and an alphabet of size at least two. Ignore zero-rate sessions and delete zero-capacity edges.
+
+\step{Theorem 2.} Let $\gamma$ be the minimum congestion for fractional routing of the rates $r_j$. Define $\ell_1(m)=\log_2 m$ and $\ell_{i+1}(m)=\log_2\ell_i(m)$ while defined. Then
+\[
+ \boxed{\qquad \ell_h(m)\ge16\quad\Longrightarrow\quad
+ \gamma\le\frac{80\log_2 m}{\ell_h(m)}.\qquad}
+\]
+For equal rates $r$, $\gamma=r/\rf$. Every fixed $h$ gives $o(\log m)$ as $m$ grows. A gap at least $\delta\log_2 m$ requires $h\ge\log_2^*m-O_\delta(1)$, where the star counts iterations to at most one. This is a weak, purely asymptotic restriction. Even for $h=2$ the displayed hypothesis requires $m\ge 2^{65536}$.
+
+\step{Moving cut.} We adapt the moving-cut method of Haeupler, Wajc and Zuzic [7] to a total edge budget. Write $b_{uvi}$ for the number of symbols sent from $u$ to $v$ in stage $i$ divided by $B$, keeping parallel edges separate. For nonnegative potentials $g_i(v)$ nondecreasing in $i=0,\ldots,h$, put $[x]_+=\max(x,0)$. Then
+\begin{equation}
+ \sum_j r_j[g_0(s_j)-g_h(t_j)]_+
+ \le\sum_{i=1}^h\sum_{uv} b_{uvi}[g_{i-1}(u)-g_i(v)]_+ .
+\end{equation}
+At threshold $z\ge0$ the sets $\{v:g_i(v)\ge z\}$ grow. Give a decoder the transmissions crossing from inside to outside and all inputs except those starting inside and ending outside. It can simulate each outside vertex by induction, since the vertex was outside earlier too. The separated sinks are simulated and decode exactly. With all other inputs fixed, the crossing transcript must therefore distinguish every separated input tuple. Count possible transcripts, divide by $B$ and integrate in $z$ to obtain (1).
+
+\page{9. Localising the cut at one scale}
+Give the edges arbitrary nonnegative prices $p_e$ and let $d$ be shortest-path distance. Work within each connected component containing terminals, using the same global $m$. Positive demands cannot cross components by (1), taking the indicator of a component at every stage. Zero prices cause no difficulty.
+
+Fix a scale $L>0$. With $\lambda=9\log_2 m/L$, distribute unit mass over the distinct endpoints $z$ in the component of each vertex $v$ by
+\[
+ P_v(z)=\frac{2^{-\lambda d(v,z)}}{\sum_w 2^{-\lambda d(v,w)}} .
+\]
+Outside the component take the mass to be zero. The triangle inequality bounds the ratios of the numerators and normalising factors separately, giving
+\begin{equation}
+ P_u(z)\le 2^{2\lambda d(u,v)}P_v(z)
+\end{equation}
+within each component.
+
+\step{Distant pairs.} At an endpoint $s$ the denominator is at least one. The mass at distance at least $L/3$ is at most $m\cdot m^{-3}=m^{-2}$. When $d(s,t)\ge L$, the open balls of radius $L/3$ about $s,t$ are disjoint. Sum on the first ball. For $1\le K\le m$ and $m\ge4$ this gives
+\begin{equation}
+ \sum_z [P_s(z)-K P_t(z)]_+\ge 1-(1+K)m^{-2}\ge 1/2 .
+\end{equation}
+
+\step{Stage thresholds.} Choose $C_i>0$ independently of $L$. Set $S_0=0$ and $S_i=S_{i-1}+18C_i$ with $S_h\le\log_2 m$. For each endpoint $z$ apply (1) to $g_i(v)=2^{S_i}P_v(z)$ and sum over $z$. By (3) with $K=2^{S_h}$, every demand at distance at least $L$ contributes at least half its rate.
+
+For a transmission on edge $e$ in stage $i$, if $p_e\le C_iL/\log_2m$ then $2\lambda d(u,v)\le18C_i$. By (2) this transmission contributes zero. Otherwise the contribution per unit is at most $2^{S_{i-1}}$ by summing the mass at its sender.
+
+Write $b_{ei}$ for the load in both directions divided by $B$ and put $M(L)=\sum_{j:d(s_j,t_j)\ge L}r_j$. We have proved
+\begin{equation}
+ \frac{M(L)}2\le\sum_{i=1}^h 2^{S_{i-1}}\sum_{e:p_e>C_iL/\log_2 m} b_{ei}.
+\end{equation}
+
+\page{10. Integration and the depth restriction}
+Integrate (4) over $0<L<\infty$. This counts each demand with its own distance, even when a few far pairs dominate. An edge in stage $i$ contributes on an interval of length $p_e\log_2 m/C_i$. Therefore
+\begin{equation}
+ \sum_j r_j d(s_j,t_j)\le 2\log_2m\sum_{e,i} b_{ei}p_e\frac{2^{S_{i-1}}}{C_i}.
+\end{equation}
+
+\step{Feasibility.} Take $u=\ell_h(m)/40$ and $C_i=u2^{S_{i-1}}$. The last factor in each summand of (5) is $1/u$. We have $S_1=18u\le\ell_h(m)/2$. For $i\ge2$ put $x=\ell_{h-i+2}(m)\ge16$. If $S_{i-1}\le x/2$, then
+\[
+ S_i\le x/2+(18/40)x\,2^{x/2}\le 2^x/2=\ell_{h-i+1}(m)/2.
+\]
+The middle inequality holds at 16 and both terms on the left decrease relative to $2^x$ thereafter. Thus $S_h\le\log_2m$. Since $\sum_i b_{ei}\le c_e$, we obtain
+\[
+ \sum_j r_j d(s_j,t_j)\le \frac{80\log_2 m}{\ell_h(m)}\sum_e c_ep_e .
+\]
+The fractional path-flow dual takes the supremum of the ratio of these weighted sums over nonnegative prices of positive total cost. Indeed the dual variable for each commodity is bounded above by every path price, so it can be set to the shortest one. This proves Theorem 2. For a gap of at least $\delta\log_2m$, either the iterates already fell below 16 or $\ell_h(m)\le80/\delta$. Only a bounded number of further iterations is required.\boxend
+
+\step{Small error.} For independent uniform messages and probability of any decoding error at most $p<1$, Fano's inequality at each threshold gives at least $(1-p)$ times the separated entropy minus one bit. For a nonempty separated set of positive rates the entropy is at least $B r_{\min}$ bits, where $r_{\min}$ is the smallest positive rate. The transcript carries at most its length times the log of the alphabet size in bits. Thus (1) holds with its left side multiplied by $1-p-1/(B r_{\min})$. The bound on congestion divides by this factor when positive. Vanishing error with growing minimum message size recovers the limiting statement.
+
+\step{Scope.} Overlapping batches does not lower their dependency depth. Private relay chains carrying a symbol unchanged may be contracted with the same capacity. Internal computing wires cannot generally be removed. The bound concerns the specified protocol. A deeper code on the same graph may achieve more.
+
+\page{Appendix A. One helper exchange suffices}
+The two-exchange proof above can be simplified by changing the global extension. This preserves both asymptotic bounds. The five stages below count whole stars as single vertices, contract private relay chains and omit terminal attachments. The expanded circuit has additional stages.
+
+\step{Source interpolation.} For $u\in A_0$ let $R_u(M)$ be the vector of degree-below-$a$ interpolants on $B_0^s$, indexed by the points over $u$. Each source can find its own entry. Write $T_x,V_x$ for the point matrices of page 3 and define
+\[
+ c(x,M)=\sum_{u\in A_0}\lambda_u(x)V_u(M)R_u(M),
+\]
+where $\lambda_u$ are the Lagrange polynomials of $A_0$. This vector has degree below $a$ in $x$ and below $a+D$ in $M$. On $A_0$ the point values equal $R_x$ everywhere by $T_xV_x=I$. At fixed $m$ the line values have degree below $a+D$ in $x$.
+
+\step{Why the point degrees fit.} A direct product estimate would allow degree just below $a+2D$ on other point groups. In fact $T_x(M)V_u(M)$ has representatives of degree at most $D$. Follow one branch of the inverse monomial conversion at $u$. When the reduced exponent at coordinate $t$ is $sh+\ell$, expand
+\[
+ y_t^\ell\big(b_t^s-P_t(u,m,y_{<t})^s\big)^h.
+\]
+Selecting $j_t$ copies of $b_t^s$ costs at most $h-j_t$ degrees in $M$ from the remaining factors. All new point variables have lower indices. Further conversions thus preserve $j_t$ even if a power introduced at an earlier index needs reduction. Reducing their powers costs no degree in $M$. When evaluating at $x$, the selected copies cost at most $j_t$ more degrees. The combined cost is at most $s-1$ per coordinate. The initial point interpolation is independent of $M$. This proves the bound by summing branches. Thus $T_x c$ has degree below $a+D$ in $M$.
+
+\step{Five stages.} (1) Source points send their own evaluations to the outside lines. (2) These lines report $D$ high coefficients to their respective hubs. (3) The hubs return the corrections of page 4. (4) The lines send corrected evaluations to the outside points. (5) Each such point interpolates from $a+D$ samples and sends to the destination lines, which interpolate locally from $a+D$ samples.
+
+The $2a$ line hubs use $4a q^d D$ paths. Each source point meets every outside line group, and the hubs connect each such group internally. The late stars attach to this connected part. In the circuit version the first group uses $t=a$ and $Q=0$. Retain its unused sockets and remove its helper paths. All placement estimates on pages 6--7 still apply.
+
+
+\step{Open question.} Can two stages achieve order $\log m/\log\log m$ for $m$ endpoints? Theorem 2 permits this. The whole-star protocols here use five or seven stages.
+
+\page{Appendix B. A finite example}
+Here is a separate high-degree example with a coding advantage of at least $1.4041$. It uses field symbols, shared endpoints and no binary conversion. We make no claim of optimality or priority.
+
+\step{Parameters.} Use $K=\FF_{23^2}$, $q=529$, $s=23$ and just the incidence equation $b=y+mx$. There are $q^2$ points and $q^2$ lines. Take $a=253$ labels on each missing axis and all $c=q-a=276$ remaining labels on each outside axis. Place $m=0$ outside. There are $R=a^2q=33{,}860{,}761$ demands.
+
+\step{Code.} Use Appendix A with direct interpolation and $D=s-1=22$. The mixed functions are $b^{sh}y^\ell$ for $0\le h,\ell<s$. The same substitutions apply in odd characteristic since $(y+mx)^s=y^s+m^sx^s$ and $y=b-mx$. The later stars have $276$ samples and need only $a+D=275$. At an outside line label $m=0$ the line basis is constant in $x$, so interpolation from $a$ values suffices without a hub.
+
+For each other outside line group supply one hub and a private two-edge path per reported or returned symbol. Use the extra-sample reply of page 4. The number of paths is $H=2Dq(c-1)=6{,}400{,}900$. Before any terminal attachments there are
+\[
+ 2q^2+c-1+H=6{,}960{,}857\ \text{vertices},\qquad
+ q^3-R+2H=126{,}976{,}928\ \text{edges}.
+\]
+
+\step{Routing.} Give each ordinary edge price one and each helper segment price $1/2$. Ordinary links run between successive layers of source points, outside lines, outside points and destination lines. Helper paths stay in the outside-line layer. A simple route visiting a hub therefore uses at least three ordinary edges and two complete helper paths.
+
+An ordinary route has odd length and the direct edge is missing. A length-three path would restore to a four-cycle. Two distinct points lie on at most one common line, so this is impossible. Every demand costs at least five. The unit-rate pipeline therefore has advantage at least
+\[
+ \frac{5R}{q^3-R+H}=\frac{169{,}303{,}805}{120{,}576{,}028}=1.4041249144\ldots .
+\]
+The seeded run in the supplement recovered all $R$ symbols. The throughput and routing estimates follow from the schedule and prices above.
+
+\page{Appendix C. Tightness for additive cosets}
+For the direct interpolation construction, keep each whole star as one vertex. In characteristic two take $A_0,A_1,A_2$ to be distinct cosets of one additive subgroup of size $q/4$. Do the same for the $B$ sets, allowing another subgroup. We show that the advantage of the achieved unit rate is $\Theta(\log n/\log\log n)$ for both schedules. The upper estimate does not extend here to the expanded transform circuits.
+
+\step{A short-dependency estimate.} Consider $R$ unit demands of price-distance at least $D_0$ on a network of $N$ vertices. Expose a transcript of at most $\delta RB$ symbols and sever those transmissions. Suppose every surviving input-to-output dependency has endpoints at distance at most $b>0$. Write $\mathcal B(v,r)$ for a closed ball. For $r\ge b$ with $2r+b<D_0$, we claim
+\[
+ 4\delta\ \ge\ \frac1R\sum_{j=1}^R
+ \frac{|\mathcal B(t_j,r-b)|}{|\mathcal B(t_j,r+b)|}.
+\]
+Use a random partition argument related to padded decompositions [7] and region growing [8]. Choose a uniform random vertex order and independently colour each vertex red or blue with equal probability. Assign each vertex the colour of the earliest member of its radius-$r$ ball.
+
+Retain a demand if its source is assigned red and the earliest member of the sink's radius-$(r+b)$ ball lies in its radius-$(r-b)$ ball with original colour blue. The source ball and enlarged sink ball are disjoint. The probability is one quarter of the displayed ratio. Every vertex within $b$ of the retained sink is assigned blue because its ball contains that earliest member and lies in the enlarged ball. No retained source can then influence any retained sink after the cut. Given the exposed symbols and all other inputs, the remaining circuit computes the retained outputs without using the retained inputs. Exact decoding therefore makes the transcript injective on the retained messages. Counting it once and taking expectations proves the claim.
+
+\step{Growing the balls.} Use $r=(2j-1)b$ for $j=1,\ldots,J$ with $(4J-1)b<D_0$. Apply Jensen's inequality to $-\log$ at each radius, averaging over demands. The mean of $\log|\mathcal B(t_j,r+b)|-\log|\mathcal B(t_j,r-b)|$ is at least $\log(1/(4\delta))$. Successive log ball sizes telescope, so
+\[
+ J\log(1/(4\delta))\le\log N .
+\]
+For $0<\delta<1/4$ the largest admissible $J$ gives $D_0=O(b(1+\log N/\log(1/(4\delta))))$, also valid if no positive $J$ fits. We next justify why we may assume a common distance lower bound for every demand.
+
+\page{Appendix C continued. Symmetry and prices}
+\begingroup\small
+\step{Formal edges.} Work over $K[[t]]$. Let $U(x)$ and $L(tm)$ be upper and lower unitriangular matrices with indicated off-diagonal entries. With sums starting at $i=1$ and $y'_{11}=y_{11}$, $b'_{11}=b_{11}$, form
+\[
+ P=\begin{pmatrix}1+\sum y_{ii}t^i&x+\sum y_{i,i+1}t^i\\
+ \sum y_{i+1,i}t^{i+1}&1+\sum y'_{ii}t^i\end{pmatrix},\quad
+ B=\begin{pmatrix}1+\sum b_{ii}t^i&\sum b_{i,i+1}t^i\\
+ mt+\sum b_{i+1,i}t^{i+1}&1+\sum b'_{ii}t^i\end{pmatrix}.
+\]
+The equations on page 2 are precisely $E=P L(tm)=B U(x)$. In $E$, the diagonal coefficients at order $i$ are $b_{ii},y'_{ii}$, the upper right at $i$ is $y_{i,i+1}$ and the lower left at $i+1$ is $b_{i+1,i}$. At order one the diagonal difference is $xm$.
+
+These matrices $E$ form the group reducing modulo $t$ to upper unitriangular matrices with determinant one modulo $t^2$. Indeed that determinant condition says in characteristic two that the first diagonal coefficients sum to $xm$. Conversely strip the two right factors to obtain $P$ and $B$. Under multiplication the labels $x,m$ add separately. Left multiplication preserves the point fibres obtained by varying the right factor $L(tm)$ and the line fibres obtained by varying $U(x)$.
+
+\step{Why partial truncations work.} Keep $x,m$ and the specified coefficients of $E$ in the coordinate order of page 2. For fixed left multiplier $A$, write the entries of $E$ as $e,f,g,h$ in row order. The new top left is $A_{11}e+A_{12}g$ and bottom right is $A_{21}f+A_{22}h$. At order $i$ these use $g$ through $i$ and $f$ through $i-1$ respectively, since $t$ divides $A_{21}$. Both are earlier coordinates. The new upper right $A_{11}f+A_{12}h$ at $i$ needs $h$ through $i$, and the lower left $A_{21}e+A_{22}g$ at $i+1$ needs $e$ through $i$. These diagonals are already present. The same holds for the inverse.
+
+Any partial edge extends by filling later coordinates. Two edges sharing a point lift with the same full $P$ by completing that point first, and likewise for lines. Thus the finite action preserves incidence. To map one edge to another in the same block, lift both and use $E'E^{-1}$. Its two shifts belong to the chosen subgroups. All blocks and hub partitions are preserved, with private paths carried along. Hence every block is transitive, including the demands.
+
+\step{Averaging prices.} Omit the leaves. Normalise total price to $R$ and average over the finite induced group. Ordinary edge orbits have size $R$, so each such price is at most one. A distance is a minimum of linear prices, hence concave. Transitivity makes each averaged distance at least the old mean, the unit-demand dual objective under this normalisation. Cut each helper path once. Then $\delta=6D/a$ (or $4D/a$ in Appendix A) is $O(k^{-2})$. The exposed symbols include every message sent to or from a hub. Surviving dependencies use at most three ordinary edges. Apply page 14 with $b=3$ and $\log N=\Theta(k\log k)$. Duality bounds unit-rate congestion by $O(\log N/\log\log N)$, matching the girth lower bound. Reattaching private leaves takes the maximum with one. Subdivision preserves congestion and changes size only polynomially.\boxend
+\endgroup
+
+\page{Appendix D. Checks and references}
+\step{Nine checks.} Tests cover masking, mixed bases, ports and prices, 4,977 trails in $K_{4,4}$, two $\FF_{64}$ schedules, moving cuts, symmetry and the $\FF_{529}$ example. The $\FF_{64}$ runs use $k=3$, $s=8$, $a=16$, $D=14$ and 30 of 32 late samples.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Field & Check & Count\\
+\midrule
+$\FF_{16}$ & Masked interpolation instances &400\\
+$\FF_{16}$ & Ordered pairs of distinct active labels &132\\
+$\FF_{8}$ & Placements on five sites of a cycle &537,824\\
+$\FF_{64}$ & Symbols recovered per schedule &1,048,576\\
+$\FF_{64}$ & Local affine placements per schedule &393,216\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests use dense arithmetic. They do not implement the fast circuits, run resampling or establish the asymptotic bounds. We used [4] without rebuilding its formal proof.
+
+\step{Research record.} ChatGPT 6.3 Astra led the research and drafted the proof. Further work in ChatGPT checked intermediate claims and prepared the release. The human coordinator organised the work without independently verifying the mathematics. This independent draft awaits specialist review. It is not an OpenAI publication.
+
+\smallskip
+{\large\sffamily\bfseries\color{ink}References}\par
+\begingroup\small
+\setlength{\parskip}{4pt}
+[1] Mark Braverman and Zhongtian He. \href{https://arxiv.org/abs/2610.10108}{The Multiple Unicast Conjecture is False}. arXiv:2610.10108, 2026. Local codes and deleted edges.
+
+[2] Xindan Zhang, Baochun Li and Zongpeng Li. \href{https://arxiv.org/abs/2610.09367}{Network Coding Can Beat Routing in Undirected Multiple-Unicast Networks}. arXiv:2610.09367, 2026. See also the upper-bound discussion in the introduction.
+
+[3] F. Lazebnik, V. A. Ustimenko and A. J. Woldar. \href{https://arxiv.org/abs/math/9501231}{A new series of dense graphs of high girth}. Bulletin of the American Mathematical Society 32 (1995), 73--79. Section 2.
+
+[4] OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/README.md}{The logarithmic exponent of finite Fourier transforms}. OpenAI Math Release preprint, 24 November 2026. Theorem 1.1, forward and inverse upper bounds.
+
+[5] Robin A. Moser and G\'abor Tardos. \href{https://arxiv.org/abs/0903.0544}{A constructive proof of the general Lov\'asz Local Lemma}. arXiv:0903.0544, 2009. Theorem 1.2.
+
+[6] Baochun Li, Zongpeng Li and Sirui Liu. \href{https://arxiv.org/abs/2610.20079}{Undirected Multiple-Unicast Network Coding and Faster External-Memory Integer Sorting}. arXiv:2610.20079, 2026.
+
+[7] Bernhard Haeupler, David Wajc and Goran Zuzic. \href{https://www.cs.cmu.edu/~dwajc/pdfs/haeupler19.pdf}{Network Coding Gaps for Completion Times of Multiple Unicasts}. Moving cuts and padded decompositions.
+
+[8] Naveen Garg, Vijay V. Vazirani and Mihalis Yannakakis. \href{https://doi.org/10.1137/S0097539793243016}{Approximate Max-Flow Min-(Multi)Cut Theorems and Their Applications}. See also Vazirani, \emph{Approximation Algorithms}, Chapter 20, on region growing.
+\endgroup
+\end{document}

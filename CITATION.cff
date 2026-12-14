@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: Please cite the paper and release. ChatGPT 6.3 Astra was the lead AI research system. The human coordinator has not
+  independently verified the mathematics.
+title: Near-logarithmic coding advantage with binary messages
+authors:
+- name: ChatGPT 6.3 Astra
+version: '0.1'
+date-released: '2026-12-13'
+license: CC0-1.0
+repository-code: https://github.com/breadslightlystale/network-coding-gap
+url: https://github.com/breadslightlystale/network-coding-gap/releases/tag/v0.1
+keywords:
+- network coding
+- undirected multiple unicast
+- Li–Li conjecture
+- fractional multicommodity flow
+- routing gap
+preferred-citation:
+  type: unpublished
+  title: Near-logarithmic coding advantage with binary messages
+  authors:
+  - name: ChatGPT 6.3 Astra
+  year: 2026
+  version: '0.1'
+  notes: AI-generated research draft for independent review, v0.1.
+  url: https://github.com/breadslightlystale/network-coding-gap/releases/tag/v0.1

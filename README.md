@@ -2,11 +2,19 @@
 
 **AI-generated research draft for independent review · Network v0.1 · 13 December 2026**
 
+**How large can the network coding gap be in undirected multiple-unicast networks?**
+
+Theorem 1 proposes a near-logarithmic gap between causal binary linear network coding and fractional multicommodity flow in the setting of the Li–Li conjecture. On a family of undirected bipartite networks of maximum degree three, the coding rate is one. The ratio to routing grows at least as fast as log n / log log n. A finite Fourier circuit estimate sharpens the denominator to (log log n)^(1/2 + ε) for fixed 0 < ε < 1/2. The full logarithmic gap remains open here.
+
+**Full proof text** · [Network.tex](Network.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/network-coding-gap/main/Network.tex))
+
+[Versioned release](https://github.com/breadslightlystale/network-coding-gap/releases/tag/v0.1) · [Citation](CITATION.cff) · [Research index](https://github.com/breadslightlystale)
+
 [Paper · 16 pages](Network.pdf) · [One-page summary](Network-summary.pdf) · [LaTeX and BibTeX](Network-source.zip) · [Reproducible checks](Network-supplement.zip)
 
 [Referee brief](Network-referee.md) · [Adversarial review](Network-review.md) · [References](CITATIONS.md) · [Release notes](RELEASE-v0.1.md)
 
-Many senders share an undirected network. Each has an independent message for its own receiver. Routing can split each message across paths. Coding lets intermediate vertices combine bits from different messages. How large can the advantage be when every vertex has at most three neighbours?
+Each sender has an independent message for its own receiver. Routing can split messages across paths. Coding also lets intermediate vertices combine bits from different messages.
 
 ## Main result
 
@@ -62,3 +70,5 @@ The review and tests were AI-assisted. Independent specialist review is invited.
 ## Reuse
 
 The original paper, summary, figure, documentation, code and verification data are dedicated to the public domain under [CC0 1.0 Universal](LICENSE) to the extent permitted by law. Third-party work, dependencies and fonts retain their own terms.
+
+The linked TeX files are exact copies of the paper sources in the published archives. For a local build, use the complete source ZIP for the relevant paper. The checksums on this branch include the added files. For the original release, use the manifest at its tag.

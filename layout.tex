@@ -1,0 +1,25 @@
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{04645B}
+\definecolor{ink}{HTML}{15314C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdfauthor={Independent AI research experiment},
+pdfsubject={CC0 1.0 Universal - https://creativecommons.org/publicdomain/zero/1.0/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}NETWORK CODING}
+\fancyhead[R]{\sffamily\small\color{ink}\edition\quad / \quad 13 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}AI-generated draft\quad / \quad Specialist review requested}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\step}[1]{\par{\bfseries\color{sea}#1}\enspace}
+\newcommand{\heading}[1]{{\fontsize{21}{25}\selectfont\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\subheading}[1]{{\large\sffamily\color{sea}#1\par}\smallskip}
+\newcounter{topic}
+\newcommand{\page}[1]{\newpage\stepcounter{topic}\pdfbookmark[1]{#1}{s.\arabic{topic}}{\Large\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\boxend}{\unskip\nobreak\hfill\(\square\)}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}}
+\raggedbottom
+\newcommand{\art}{\par\smallskip\noindent\includegraphics[width=\linewidth]{blocks.pdf}\par\smallskip}
